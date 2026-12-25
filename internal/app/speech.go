@@ -198,7 +198,7 @@ func (s *service) send(x context.Context, address, contentType, token string, bo
 		return nil, "", err
 	}
 	if rs.StatusCode < 200 || rs.StatusCode > 299 {
-		slog.Warn("service refused the request", "status", rs.StatusCode, "answer", platform.Trunc(300, string(b))) // people see the status only
+		slog.Warn("service refused the request", "status", rs.StatusCode, "bytes", len(b)) // people see the status only
 		return nil, "", platform.UserError(fmt.Sprintf("Answered with status %d.", rs.StatusCode))
 	}
 	if int64(len(b)) > limit {
