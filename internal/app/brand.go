@@ -31,7 +31,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/devices", Label: "Devices", Icon: "cpu", Min: "viewer"}, {Href: "/app/groups", Label: "Groups", Icon: "folder", Min: "viewer"}, {Href: "/app/profiles", Label: "Settings profiles", Icon: "layers", Min: "viewer"}, {Href: "/app/routes", Label: "Routes", Icon: "share", Min: "viewer"}, {Href: "/app/services", Label: "Speech services", Icon: "mic", Min: "viewer"}, {Href: "/app/calls", Label: "Calls", Icon: "list", Min: "viewer"}, {Href: "/app/bench", Label: "Bench", Icon: "chart", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"calls": "calls"},
+	Metrics: map[string]string{"calls": "calls"},
+	Post: platform.Post{Title: "Find the slow stage first", Summary: "A voice device feels slow for one reason at a time.",
+		Body: "When an answer takes three seconds, people blame the microphone, the network or the model, in no particular order. Often only one of them is slow.\n\nMeasure each stage on its own: recording, turning speech into text, finding the command, doing it and speaking the answer. Repeat the same sentence ten times and look at the middle value and at the worst one. Repair the largest number and measure again.\n\nSignalbox shows the time for each stage. Change one setting on one device first, and only then on all of them."},
 	About:     []string{"In a signal box, one person sees every train on the line and sets each switch by hand. We wanted the same view for voice devices: who is connected, where a sentence went and where it waited.", "Signalbox is for people who build their own voice hardware or look after many devices in one place, and who want to choose every service behind them."},
 	DocsIntro: "Connect your own voice devices, send phrases through the routes and read calls from other systems.",
 }
